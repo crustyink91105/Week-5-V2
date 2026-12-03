@@ -235,10 +235,11 @@ async function initializeAudio() {
   const audioEngine = await CreateAudioEngineAsync();
   await audioEngine.unlockAsync();
   return CreateStreamingSoundAsync(
-    "birds",
-    "assets/audio/AMBBird.wav",
+    "music",
+    "assets/audio/Carefree.wav",
     { loop: true },
     audioEngine,
+    
   );
 }
 function createAudioButton(scene: Scene) {
