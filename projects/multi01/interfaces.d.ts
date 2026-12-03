@@ -3,6 +3,11 @@ import {
   Mesh,
   HemisphericLight,
   Camera,
+  lightBulb,
+  PhysicsAggregate,
+  AnimationGroup,
+  TransformNode,
+  lightSpot,
 } from "@babylonjs/core";
 
 import {
@@ -16,10 +21,12 @@ export interface SceneData {
       ground?:   Mesh;
       cylinder?: Mesh;
       sphere?:   Mesh;
-      box?:      Mesh
+      box?:      Mesh;
       torus?:    Mesh;
       tube?:     Mesh; 
       camera?:   Camera;
+      lightBulb?: HemisphericLight;
+      lightSpot?: lightSpot;
 }
 
 export interface GuiData {
