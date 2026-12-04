@@ -1,11 +1,11 @@
-import { Engine} from "@babylonjs/core";
-// import createScene1  from "./scene1/createStartScene";
-import createScene2  from "./scene2/createStartScene";
-import createScene3  from "./scene3/createStartScene";
-import createScene4  from "./scene4/createStartScene";
-import createGui     from "./gui/createStartGui";
-import "./main.css";
+import { Engine } from "@babylonjs/core";
 
+import createScene1 from "./Element1/createStartScene";
+import createScene2 from "./Element2/createStartScene";
+import createScene3 from "./Element3/createStartScene";
+import createScene4 from "./Element4/createStartScene";
+import createGui    from "./gui/createStartGui";
+import "./main.css";
 
 const CanvasName = "renderCanvas";
 
@@ -22,26 +22,27 @@ document.body.style.minHeight = "100vh";       // Use full viewport height
 document.body.style.margin = "0"; 
 document.body.appendChild(canvas);
 
-let scene;
 let scenes: any[] = [];
 
 let eng = new Engine(canvas, true, {}, true);
 let gui = createGui(eng);
 
-(async function main(){
-// scenes[0] = createScene1(eng);
-scenes[1] = createScene2(eng);
-scenes[2] = createScene3(eng);
-scenes[3] = createScene4(eng);
-setSceneIndex(0);
+(async function main() {
+  scenes[0] = await createScene1(eng);
+  scenes[1] = await createScene2(eng);
+  scenes[2] = await createScene3(eng);
+  scenes[3] = await createScene4(eng);
+  setSceneIndex(0);
 })();
 
 export default function setSceneIndex(i: number) {
   console.log("Switching to scene index:", i, scenes[i]);
   eng.stopRenderLoop();
   eng.runRenderLoop(() => {
+    if (scenes[i] && scenes[i].scene) {
       scenes[i].scene.render();
       gui.scene.autoClear = false;
       gui.scene.render();
+    }
   });
-}   
+}

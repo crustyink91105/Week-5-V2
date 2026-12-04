@@ -45,10 +45,11 @@ function createArcRotateCamera(scene: Scene) {
   return camera;
 }
 export default function createStartGui(engine: Engine) {
-  let guiData: GuiData = { scene: new Scene(engine) };
-  guiData.advancedTexture = GUI.AdvancedDynamicTexture.CreateFullscreenUI(
+  const guiData = { scene: new Scene(engine) } as GuiData;
+guiData.advancedTexture = GUI.AdvancedDynamicTexture.CreateFullscreenUI(
     "myUI",
     true,
+    guiData.scene,
   );
   guiData.button1 = createSceneButton(
     guiData.scene,
